@@ -7,9 +7,9 @@
   <meta name="description" content="Портфолио Беспаловой Эвелины. Почему я выбрала профессию учителя, мои работы по ТЦО и размышления о цифровых технологиях в школе.">
   <title>Эвелина Беспалова — Портфолио</title>
   <link rel="icon" href="assets/book.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="assets/fflate-0.8.2.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,7 +20,6 @@
     <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M5 10 12 17 19 10"/></symbol>
   </svg>
   <header>
     <div class="page masthead">
@@ -52,19 +51,15 @@
         </svg></p>
         <p>Я выбрала профессию учителя, потому что считаю работу с детьми своим призванием. Я очень люблю детей, и мне важно, чтобы каждый ребенок чувствовал себя комфортно и уверенно в школе. Мне нравится наблюдать за их развитием и помогать им преодолевать трудности в обучении.</p>
       </div>
-      <div class="album" role="group" aria-label="Фотоальбом">
+      <div class="album">
         <img class="sprig" alt="" src="assets/sprig.svg">
         <img class="stars" alt="" src="assets/stars.svg">
         <img class="plane" alt="" src="assets/plane.svg">
         <figure>
-          <div class="print"><img class="painting" src="assets/school.webp" alt="Залитый солнцем школьный класс с зелёной доской"></div>
-          <button type="button" class="camera author" aria-label="Добавить первое фото" title="Добавить первое фото">
-            <svg class="icon"><use href="#camera"/></svg>
+          <button type="button" class="print" aria-label="Открыть портрет Эвелины Беспаловой">
+            <img src="assets/portrait.jpg" width="640" height="640" alt="Эвелина Беспалова на фоне цветущих ветвей">
           </button>
-        </figure>
-        <figure>
-          <div class="print"><img class="painting" src="assets/school.webp" alt="Тетрадь, книги, ромашки и цветные карандаши у окна"></div>
-          <button type="button" class="camera author" aria-label="Добавить второе фото" title="Добавить второе фото">
+          <button type="button" class="camera author" aria-label="Заменить фото" title="Заменить фото">
             <svg class="icon"><use href="#camera"/></svg>
           </button>
         </figure>
@@ -161,7 +156,7 @@
   </dialog>
   <dialog id="photo-dialog" aria-labelledby="photo-title">
     <button type="button" class="icon-button close" aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button>
-    <h2 id="photo-title">Добавить фото</h2>
+    <h2 id="photo-title">Заменить фото</h2>
     <div class="preview"><img alt="Предпросмотр фото"></div>
     <label class="picker">
       <svg class="icon"><use href="#camera"/></svg>
@@ -171,7 +166,7 @@
     <p class="hint">Фото сохранится в этом браузере. Чтобы показать его другим, нажмите «Поделиться» после сохранения.</p>
     <div class="actions">
       <button id="save-photo" class="action">Сохранить</button>
-      <button type="button" id="delete-photo" class="text-btn danger">Убрать фото</button>
+      <button type="button" id="delete-photo" class="text-btn danger">Вернуть портрет</button>
     </div>
   </dialog>
   <dialog id="viewer" aria-labelledby="viewer-title">
@@ -183,14 +178,14 @@
   <dialog id="share" aria-labelledby="share-title">
     <button type="button" class="icon-button close" aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button>
     <h2 id="share-title">Сохранить портфолио</h2>
-    <p>Скачайте сайт с фотографиями и работами одним файлом. Его можно переслать и открыть в браузере без интернета.</p>
+    <p>Скачайте сайт с фотографией и работами одним файлом. Его можно переслать и открыть в браузере без интернета.</p>
     <button class="action" id="download"><svg class="icon"><use href="#save"/></svg>Скачать сайт</button>
     <details>
       <summary>Как обновить сайт на GitHub?</summary>
-      <p>Пока изменения видны только в этом браузере. Скачайте данные и загрузите файл <b>portfolio.json</b> с тем же именем в репозиторий. Подтвердите изменения кнопкой «Commit changes».</p>
+      <p>Пока изменения видны только в этом браузере. Скачайте данные и загрузите файл <b>portfolio.json</b> с тем же именем в ветку <b>gh-pages</b>. Подтвердите изменения кнопкой «Commit changes».</p>
       <p>После публикации материалы и история изменений будут доступны всем.</p>
       <button class="text-btn" id="export-data">Скачать данные</button>
-      <a target="_blank" rel="noopener" class="text-btn" id="github" href="https://github.com/bobersus/Portfolio-Evelyna/upload/main">Открыть GitHub</a>
+      <a target="_blank" rel="noopener" class="text-btn" id="github" href="https://github.com/bobersus/Portfolio-Evelyna/upload/gh-pages">Открыть GitHub</a>
     </details>
     <button id="reset" class="text-btn danger" hidden>Сбросить черновик</button>
   </dialog>

@@ -65,37 +65,31 @@ h1 {
 .heart { width:.85em; height:.8em; margin-left:.36em; transform:rotate(11deg); vertical-align:-.05em; color:#4e7a54 }
 .story { grid-area:2/1 }
 .story p { margin-top:1.05em }
-.album { grid-area:1/2/3/3; align-self:center; position:relative; aspect-ratio: .784; width:100%; isolation:isolate }
+.album { grid-area:1/2/3/3; align-self:start; position:relative; aspect-ratio:.774; width:100%; isolation:isolate; margin-top:5% }
 .album>img { position:absolute; pointer-events:none }
-.sprig { width:28.5%; right:-1.5%; top:13%; transform:rotate(6deg) }
-.stars { width:12%; right:2%; top:0 }
-.plane { width:36%; left:-2%; bottom:2%; transform:rotate(-7deg) }
+.sprig { width:27%; right:-6.5%; top:48%; transform:rotate(6deg) }
+.stars { width:13%; left:-4%; top:0; z-index:1 }
+.plane { width:31%; left:12%; bottom:-8%; transform:rotate(12deg) }
 figure {
-  width:72%; position:absolute; padding:2.55% 2.55% 9.5%; border-radius:2px;
-  background:#fffefa;
+  width:84%; position:absolute; padding:3% 3% 11.5%; border-radius:2px;
+  left:6%; top:7.5%; transform:rotate(5deg); background:#fffefa;
   box-shadow:0 1px 3px #4e391428, 1px 10px 19px -5px #64471c2e, 3px 22px 40px -14px #4b3b2326;
 }
-figure:first-of-type { left:4.5%; top:2%; transform:rotate(-6.5deg) }
-figure:last-of-type { right:.5%; bottom:3.5%; transform:rotate(6.7deg) }
-.print { aspect-ratio:1.27; overflow:hidden; background:#edeadc }
-.print img { display:block; object-fit:cover; width:100%; height:100% }
-.print .painting { height:200%; object-fit:fill }
-figure:last-of-type .painting { transform:translateY(-50%) }
+.print { display:block; width:100%; aspect-ratio:1; overflow:hidden; background:#edeadc; cursor:zoom-in }
+.print img { display:block; object-fit:cover; width:100%; height:100%; object-position:50% 32% }
 figure::after {
-  content:""; pointer-events:none; width:40%; height:11.5%; position:absolute;
-  top:-5%; left:31%; transform:rotate(-5deg); opacity:.87;
-  background-color:#acc294;
+  content:""; pointer-events:none; width:39%; height:9.5%; position:absolute;
+  top:-5%; left:31%; transform:rotate(-11deg); opacity:.87;
+  background-color:#eed08a;
   background-image:repeating-linear-gradient(3deg,#ffffed0f,#314d3111 .9px,transparent 1.8px,transparent 3px);
   clip-path:polygon(1% 0,99% 1%,98% 8%,100% 17%,98% 30%,100% 37%,98% 48%,99% 56%,98% 66%,100% 78%,99% 86%,100% 99%,0 100%,1% 89%,0 78%,2% 68%,0 59%,1% 50%,0 44%,1% 33%,0 26%,2% 15%);
 }
-figure:last-of-type::after { left:40%; width:38%; background-color:#f6cb70; transform:rotate(4deg) }
 .camera {
   display:grid; place-items:center; position:absolute; right:4.5%; bottom:7%; width:clamp(42px,3.3vw,49px);
   aspect-ratio:1; border-radius:50%; color:var(--ink); background:#fffef9;
   box-shadow:0 2px 6px #3a311f2b; transition:transform .18s,background .18s;
 }
 .camera .icon { width:51%; height:51%; stroke-width:1.8 }
-figure:first-of-type .camera { left:4.5%; right:auto }
 @media(hover:hover) {
   .camera:hover { transform:scale(1.09); background:#ebf3de }
   .icon-button:hover { background:#255d3b14 }
@@ -156,7 +150,7 @@ textarea { resize:vertical }
 input[type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; padding:0; margin:0 }
 .hint,small { color:#526052; font-size:14px; display:block; margin-top:10px }
 .danger { color:#984424 }
-#photo-dialog .preview img { display:block; width:100%; aspect-ratio:1.27; object-fit:cover; margin-bottom:15px }
+#photo-dialog .preview img { display:block; width:min(100%,36dvh); margin-inline:auto; aspect-ratio:1; object-fit:cover; margin-bottom:15px }
 .preview:has(img:not([src])) { display:none }
 #viewer { width:min(94%,950px) }
 #view-content :is(img,iframe,video) { display:block; max-width:100%; max-height:62dvh; margin:auto; border:0 }
@@ -177,20 +171,12 @@ dialog .notice { position:sticky; margin:10px 0 0; transform:none; max-width:100
 @media(max-width:1150px) {
   .page { width:89% }
   .intro { grid-template-columns:53% 43%; column-gap:4% }
-  .album { aspect-ratio:.716 }
-  figure { width:77% }
-  .plane { width:29% }
-  .sprig { width:25%; right:-4% }
-  .stars { right:0 }
+  .album { margin-top:10% }
+  .sprig { right:-5% }
   .name { font-size:3.05vw }
 }
 @media(min-width:861px) and (max-width:1000px) {
-  .album { aspect-ratio:.61 }
-  figure { width:82% }
-  .print { aspect-ratio:1.04 }
-  .print .painting { width:124%; margin-left:-12% }
-  .sprig { top:15% }
-  .plane { bottom:0; left:-6% }
+  .album { margin-top:15% }
   h1 { font-size:7.25vw }
   .brand { gap:8px }
   nav { gap:24px }
@@ -206,14 +192,12 @@ dialog .notice { position:sticky; margin:10px 0 0; transform:none; max-width:100
   .intro { display:flex; flex-direction:column; padding:43px 0 55px }
   h1 { font-size:clamp(44px,13.8vw,87px); margin-bottom:.49em }
   .name { font-size:clamp(21px,6.45vw,38px); margin-bottom:.74em }
-  .album { max-width:590px; aspect-ratio:1.65; margin:34px auto 16px }
-  figure { width:53%; padding:1.8% 1.8% 6.7% }
-  figure:first-of-type { left:1%; top:1% }
-  figure:last-of-type { right:1%; bottom:2% }
-  .stars { width:8.5%; left:13%; top:86% }
-  .sprig { width:14%; right:2%; top:-4%; transform:rotate(22deg) }
+  .album { max-width:420px; aspect-ratio:1.05; margin:25px auto 18px }
+  figure { width:74%; padding:2.6% 2.6% 9%; left:12%; top:8%; transform:rotate(4deg) }
+  .stars { width:12%; left:2%; top:0 }
+  .sprig { width:25%; right:0; top:50% }
   .plane { display:none }
-  .camera { width:clamp(36px,8.5vw,45px); bottom:4.5% }
+  .camera { width:40px; bottom:4.5% }
   .arrow { display:none }
   .group { display:block; margin-top:40px }
   .group h3 { margin-bottom:18px; font-size:24px; padding-left:56px; position:relative }
@@ -246,15 +230,11 @@ dialog .notice { position:sticky; margin:10px 0 0; transform:none; max-width:100
   * { transition:none!important }
 }
 .intro p,.points p { text-wrap:pretty }
-.print.zoom { cursor:zoom-in }
 #viewer a { overflow-wrap:anywhere }
 #view-content audio { max-width:100% }
 #view-content .excerpt { max-height:50dvh; overflow-y:auto; background:white; padding:16px; border:1px solid var(--line); overflow-wrap:anywhere }
 .excerpt p { margin:0 0 .45em }
 .excerpt h3 { font:700 18px Nunito, sans-serif; margin-bottom:.65em }
 .excerpt h3:not(:first-child) { margin-top:1.6em }
-figure .custom { object-position:50% 32% }
 #photo-dialog .preview img { object-position:50% 32% }
-body:not(.published) .print { cursor:pointer }
-.print.zoom { cursor:zoom-in!important }
 body:has(.draft:not([hidden])) footer { padding-bottom:110px }

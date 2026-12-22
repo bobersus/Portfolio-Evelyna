@@ -73,7 +73,7 @@ function download(blob, name) {
 }
 
 // Only the owner can publish changes through GitHub. Drafts never leave this browser.
-let data = {photos:[null,null], works:[]};
+let data = {photo:null, works:[]};
 let published;
 const draft = $('.draft');
 const maxBytes = 23 * 1024 * 1024; // Stay under GitHub's 25 MiB web upload limit, including base64.
@@ -104,7 +104,7 @@ async function load() {
       published = await response.json();
       data = published;
     } catch {
-      notify('Не удалось загрузить фотографии и работы. Проверьте соединение и обновите страницу.');
+      notify('Не удалось загрузить фото и работы. Проверьте соединение и обновите страницу.');
     }
     try {
       const saved = await localDraft('read');
@@ -138,27 +138,33 @@ async function commit(next, dialog) {
 }
 draft.querySelector('.icon-button').onclick = () => { draft.hidden = true; };
 
-// The two album prints
-const figures = all('figure');
-const originals = figures.map(figure => figure.querySelector('img').cloneNode());
+// Portrait
+const portrait = $('.print img');
+const original = portrait.src;
 const photoDialog = $('#photo-dialog');
 const photoInput = $('#photo-file');
 const photoPreview = $('.preview img');
 const savePhoto = $('#save-photo');
-let slot, pendingPhoto;
+let pendingPhoto;
 
-function editPhoto(index) {
-  slot = index;
+$('.print').onclick = () => {
+  const img = make('img');
+  img.src = portrait.src;
+  img.alt = portrait.alt;
+  content.replaceChildren(img);
+  $('#viewer-title').textContent = 'Эвелина Беспалова';
+  $('#viewer a').href = portrait.src;
+  $('#viewer a').download = 'evelina.jpg';
+  viewer.showModal();
+};
+$('.camera').onclick = () => {
   photoInput.value = '';
-  pendingPhoto = data.photos[slot];
-  $('#photo-title').textContent = pendingPhoto ? 'Изменить фото' : 'Добавить фото';
-  if (pendingPhoto) photoPreview.src = pendingPhoto;
-  else photoPreview.removeAttribute('src');
-  $('#delete-photo').hidden = !pendingPhoto;
+  pendingPhoto = null;
+  photoPreview.src = portrait.src;
+  $('#delete-photo').hidden = !data.photo;
   savePhoto.disabled = true;
-  photoDialog.querySelector('.picker span').textContent = pendingPhoto ? 'Заменить фото' : 'Выбрать фото';
   photoDialog.showModal();
-}
+};
 photoInput.onchange = async () => {
   const file = photoInput.files[0];
   if (!file) return;
@@ -184,14 +190,9 @@ photoInput.onchange = async () => {
     notify('Не удалось открыть фото. Попробуйте изображение JPG или PNG.');
   } finally { URL.revokeObjectURL(temp); }
 };
-function changePhoto(photo) {
-  const photos = data.photos.slice();
-  photos[slot] = photo;
-  commit({...data,photos}, photoDialog);
-}
-savePhoto.onclick = () => changePhoto(pendingPhoto);
+savePhoto.onclick = () => commit({...data,photo:pendingPhoto}, photoDialog);
 $('#delete-photo').onclick = () => {
-  if (confirm('Убрать это фото и вернуть иллюстрацию?')) changePhoto(null);
+  if (confirm('Вернуть исходный портрет?')) commit({...data,photo:null}, photoDialog);
 };
 
 function render() {
@@ -200,39 +201,8 @@ function render() {
   if (editing) editingMode = true;
   document.body.classList.toggle('published', !editing);
   $('#edit').hidden = editing || !!offline;
-  figures.forEach((figure, index) => {
-    const url = data.photos[index];
-    const frame = figure.querySelector('.print');
-    const img = originals[index].cloneNode();
-    const label = index ? 'второе фото' : 'первое фото';
-    const button = figure.querySelector('.camera');
-    button.title = (url ? 'Изменить ' : 'Добавить ') + label;
-    button.setAttribute('aria-label', button.title);
-    button.onclick = () => editPhoto(index);
-    frame.classList.toggle('zoom',!!url);
-    if (url) {
-      img.className = 'custom';
-      img.src = url;
-      img.alt = 'Фотография из портфолио ' + (index + 1);
-      frame.setAttribute('role','button');
-      frame.tabIndex = 0;
-      frame.setAttribute('aria-label','Открыть ' + label);
-      frame.onclick = () => viewFile(img.alt, 'photo-' + (index+1) + '.jpg', url);
-      frame.onkeydown = event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          frame.click();
-        }
-      };
-    } else {
-      frame.removeAttribute('role');
-      frame.removeAttribute('tabindex');
-      frame.removeAttribute('aria-label');
-      frame.onclick = editing ? () => editPhoto(index) : null;
-      frame.onkeydown = null;
-    }
-    frame.replaceChildren(img);
-  });
+  portrait.src = data.photo || original;
+  portrait.alt = data.photo ? 'Эвелина Беспалова' : 'Эвелина Беспалова на фоне цветущих ветвей';
   const list = $('#work-list');
   list.replaceChildren();
   if (!editing && !data.works.length) list.append(make('p','Работы пока не добавлены.'));
@@ -400,7 +370,9 @@ function viewFile(label, name, url) {
 }
 viewer.onclose = () => {
   content.replaceChildren();
-  URL.revokeObjectURL($('#viewer a').href);
+  const link = $('#viewer a');
+  if (link.href.startsWith('blob:')) URL.revokeObjectURL(link.href);
+  link.removeAttribute('href');
 };
 
 // Export a portable read-only copy. Embed assets from the original page,
@@ -431,7 +403,7 @@ async function portablePage() {
   }
   const html = await (await getAsset('index.html')).text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
-  const css = await (await getAsset('style.css')).text();
+  const css = await (await getAsset(doc.querySelector('link[rel=stylesheet]').getAttribute('href'))).text();
   let inlineCss = css;
   await Promise.all([...css.matchAll(/url\((assets\/[^)]+)\)/g)].map(async ([_,path]) => {
     const url = await inline(path);
@@ -440,6 +412,7 @@ async function portablePage() {
   doc.querySelector('link[rel=stylesheet]').replaceWith(make('style',inlineCss));
   const icon = doc.querySelector('link[rel=icon]');
   icon.href = await inline(icon.getAttribute('href'));
+  if (data.photo) doc.querySelector('.print img').removeAttribute('src');
   await Promise.all([...doc.querySelectorAll('img[src]')].map(async img => { img.src = await inline(img.getAttribute('src')); }));
   const embedded = make('script');
   embedded.id = 'embedded';
